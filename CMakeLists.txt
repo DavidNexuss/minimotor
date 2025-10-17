@@ -16,14 +16,14 @@ set(GLFW_USE_WAYLAND OFF CACHE BOOL "Disable Wayland support in GLFW")
 set(GLFW_BUILD_WAYLAND OFF CACHE BOOL "Disable Wayland support in GLFW")
 set(GLFW_BUILD_X11 ON CACHE BOOL "Enable X11 support in GLFW")
 
-add_subdirectory(lib/runtime/angel/sdk/angelscript/projects/cmake)
+add_subdirectory(lib/angel/sdk/angelscript/projects/cmake)
 add_subdirectory(lib/glfw)
 include_directories(lib/json/include)
 
 file(GLOB_RECURSE SRC 
-  src/*.cpp
+  src/*.cpp src/*.c
 )
 
-add_executable(nexcorp ${SRC})
-target_include_directories(nexcorp PUBLIC src lib)
-target_link_libraries(nexcorp glfw vulkan)
+add_executable(minimotor ${SRC})
+target_include_directories(minimotor PUBLIC src lib include)
+target_link_libraries(minimotor glfw angelscript)
